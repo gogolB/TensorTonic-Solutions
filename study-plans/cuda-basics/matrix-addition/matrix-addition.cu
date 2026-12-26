@@ -1,10 +1,11 @@
 #include <cuda_runtime.h>
 
 __global__ void matrix_add_kernel(const float* A, const float* B, float* C, int M, int N) {
-    int i = blockIdx.y * blockDim.y + threadIdx.y;
-    int j = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < M && j < N) {
-        int idx = i * N + j;
+    int col = threadIdx.x + blockIdx.x * blockDim.x;
+    int row = threadIdx.y + blockIdx.y * blockDim.y;
+
+    if (row < M && col < N) {
+        int idx = row * N + col;
         C[idx] = A[idx] + B[idx];
     }
 }
